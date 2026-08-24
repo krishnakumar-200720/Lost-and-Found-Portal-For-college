@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>College Lost & Found Portal</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+
+    <div class="header-content">
+
+        <h1>🎓 College Lost & Found</h1>
+
+        <p>
+            Lost something? Found something?
+            Report it here and help your college community.
+        </p>
+
+    </div>
+
+</header>
+
+
+<main>
+
+    <!-- Report Item Section -->
+
+    <section class="form-section">
+
+        <h2>Report Lost / Found Item</h2>
+
+        <form action="/add" method="POST">
+
+            <div class="form-group">
+
+                <label>Item Name</label>
+
+                <input
+                    type="text"
+                    name="item_name"
+                    placeholder="Example: Black Wallet"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Description</label>
+
+                <textarea
+                    name="description"
+                    placeholder="Describe the item..."
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Location</label>
+
+                <input
+                    type="text"
+                    name="location"
+                    placeholder="Example: Library"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Item Type</label>
+
+                <select name="item_type" required>
+
+                    <option value="">
+                        Select Type
+                    </option>
+
+                    <option value="Lost">
+                        Lost
+                    </option>
+
+                    <option value="Found">
+                        Found
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Contact Information</label>
+
+                <input
+                    type="text"
+                    name="contact"
+                    placeholder="Email / Phone"
+                    required
+                >
+
+            </div>
+
+
+            <button type="submit">
+                Submit Report
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- Search -->
+
+    <section class="search-section">
+
+        <h2>Search Items</h2>
+
+        <input
+            type="text"
+            id="searchBox"
+            placeholder="Search by item, location or description..."
+            onkeyup="searchItems()"
+        >
+
+    </section>
+
+
+    <!-- Items -->
+
+    <section>
+
+        <h2>Reported Items</h2>
+
+        <div id="itemsContainer">
+
+            {% if items %}
+
+                {% for item in items %}
+
+                <div class="item-card">
+
+                    <div class="item-header">
+
+                        <h3>
+                            {{ item['item_name'] }}
+                        </h3>
+
+                        {% if item['item_type'] == 'Lost' %}
+
+                            <span class="lost">
+                                LOST
+                            </span>
+
+                        {% else %}
+
+                            <span class="found">
+                                FOUND
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <p>
+                        <strong>Description:</strong>
+                        {{ item['description'] }}
+                    </p>
+
+
+                    <p>
+                        <strong>Location:</strong>
+                        {{ item['location'] }}
+                    </p>
+
+
+                    <p>
+                        <strong>Contact:</strong>
+                        {{ item['contact'] }}
+                    </p>
+
+
+                    <p>
+                        <strong>Date:</strong>
+                        {{ item['date_reported'] }}
+                    </p>
+
+
+                    <p>
+
+                        <strong>Status:</strong>
+
+                        {% if item['status'] == 'Available' %}
+
+                            <span class="available">
+                                Available
+                            </span>
+
+                        {% else %}
+
+                            <span class="claimed">
+                                Claimed
+                            </span>
+
+                        {% endif %}
+
+                    </p>
+
+
+                    {% if item['status'] == 'Available' %}
+
+                    <a
+                        href="/claim/{{ item['id'] }}"
+                        class="claim-btn"
+                    >
+                        Mark as Claimed
+                    </a>
+
+                    {% endif %}
+
+
+                    <a
+                        href="/delete/{{ item['id'] }}"
+                        class="delete-btn"
+                        onclick="return confirm('Delete this item?')"
+                    >
+                        Delete
+                    </a>
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="no-items">
+                    No items reported yet.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <p>
+        © 2026 College Lost & Found Portal
+    </p>
+
+</footer>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

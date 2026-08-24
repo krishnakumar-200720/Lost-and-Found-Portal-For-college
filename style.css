@@ -1,0 +1,233 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    color: #333;
+}
+
+
+/* Header */
+
+header {
+    background: #243b55;
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 16px;
+}
+
+
+/* Main */
+
+main {
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+
+/* Sections */
+
+section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+section h2 {
+    margin-bottom: 20px;
+    color: #243b55;
+}
+
+
+/* Form */
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+button {
+    background: #243b55;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #141e30;
+}
+
+
+/* Search */
+
+#searchBox {
+    margin-top: 5px;
+}
+
+
+/* Item Cards */
+
+.item-card {
+    border: 1px solid #ddd;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    background: #fafafa;
+}
+
+.item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.item-card h3 {
+    color: #243b55;
+}
+
+.item-card p {
+    margin: 8px 0;
+}
+
+
+/* Lost / Found */
+
+.lost,
+.found {
+    padding: 5px 10px;
+    border-radius: 5px;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.lost {
+    background: #d9534f;
+}
+
+.found {
+    background: #28a745;
+}
+
+
+/* Status */
+
+.available {
+    color: #28a745;
+    font-weight: bold;
+}
+
+.claimed {
+    color: #777;
+    font-weight: bold;
+}
+
+
+/* Buttons */
+
+.claim-btn,
+.delete-btn {
+    display: inline-block;
+    margin-top: 12px;
+    margin-right: 8px;
+    padding: 9px 14px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: white;
+}
+
+.claim-btn {
+    background: #28a745;
+}
+
+.delete-btn {
+    background: #d9534f;
+}
+
+.claim-btn:hover {
+    background: #218838;
+}
+
+.delete-btn:hover {
+    background: #c9302c;
+}
+
+
+/* No Items */
+
+.no-items {
+    text-align: center;
+    color: #777;
+}
+
+
+/* Footer */
+
+footer {
+    text-align: center;
+    background: #243b55;
+    color: white;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    main {
+        width: 95%;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .item-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+}
